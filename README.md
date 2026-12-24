@@ -1,71 +1,52 @@
-# Carrinho de Compras Interativo
+# Lojinha da Unidade
 
-Este projeto implementa um carrinho de compras interativo utilizando HTML, CSS e JavaScript. O carrinho permite adicionar, remover itens e atualizar o subtotal em tempo real, proporcionando uma experiência dinâmica ao usuário.
+Loja com carrinho de compras feita em HTML, CSS e JavaScript, com Bootstrap 5.3. Não precisa de instalação nem de internet para rodar.
 
 ## Funcionalidades
 
-- **Adicionar Itens**: Permite adicionar produtos ao carrinho, incrementando a quantidade e atualizando o valor total do item.
-- **Remover Itens**: Facilita a remoção de produtos do carrinho, ajustando o subtotal automaticamente.
-- **Atualização em Tempo Real**: O subtotal é recalculado e exibido no footer sempre que há alterações no carrinho.
+- Adicionar produtos, mudar a quantidade e esvaziar o carrinho.
+- Total por produto e subtotal atualizados a cada clique.
+- Carrinho salvo no navegador: os itens continuam lá ao recarregar a página.
+- Finalização da compra em etapas: dados de entrega, revisão e confirmação do pedido.
+- Exemplo da mensagem que o vendedor receberia no WhatsApp, só para demonstração.
+- Layout para computador e celular, com uso por teclado e leitor de tela.
 
-## Estrutura do Projeto
+A loja é uma demonstração: não cobra nada e não envia o pedido. Os dados de entrega não são salvos, então somem ao recarregar a página.
 
-- `index.html`: Contém a estrutura HTML da página, incluindo a tabela de produtos e o footer para exibição do subtotal.
-- `style.css`: Define o estilo visual da página, garantindo uma apresentação limpa e responsiva.
-- `funcoes.js`: Implementa a lógica de interação do carrinho, incluindo funções para adicionar, remover itens e atualizar o subtotal.
+## Como usar
 
-## Como Utilizar
+```bash
+git clone https://github.com/LucasCoutoDuarte/projeto-loja-de-compras.git
+```
 
-1. **Clone o Repositório**:
+Depois, abra o arquivo `index.html` no navegador.
 
-   ```bash
-   git clone https://github.com/LucasCoutoDuarte/projeto-loja-de-compras.git
-   ```
+## Estrutura
 
-2. **Abra o Arquivo HTML**:
+| Arquivo | O que faz |
+| --- | --- |
+| `index.html` | Estrutura da página e modelo de um produto |
+| `css/style.css` | Visual da loja |
+| `css/bootstrap.min.css` | Bootstrap 5.3.3 |
+| `js/produtos.js` | Lista de produtos e preços |
+| `js/carrinho.js` | Regras e cálculos do carrinho |
+| `js/pedido.js` | Validação da entrega e montagem do pedido |
+| `js/app.js` | Liga o carrinho à página |
+| `js/finalizar.js` | Etapas da finalização da compra |
+| `testes/` | Testes do carrinho e do pedido |
 
-   Navegue até o diretório clonado e abra o arquivo `index.html` em seu navegador preferido.
+## Incluir um produto
 
-3. **Interaja com o Carrinho**:
+Coloque a foto em `img/` e acrescente um bloco em `js/produtos.js`. O preço é escrito em centavos: R$ 4.299,00 vira `429900`.
 
-   - **Adicionar Itens**: Clique no ícone de adição (`+`) ao lado de um produto para incrementar a quantidade.
-   - **Remover Itens**: Clique no ícone de subtração (`-`) para diminuir a quantidade ou remover o item se a quantidade for zero.
-   - **Visualizar Subtotal**: O subtotal será atualizado automaticamente no footer conforme você interage com o carrinho.
+## Testes
 
-## Exemplo de Uso
+Com o [Node.js](https://nodejs.org) 18 ou mais novo:
 
-Ao adicionar um produto ao carrinho, a quantidade e o valor total do item serão atualizados. O subtotal no footer refletirá a soma dos totais de todos os itens presentes no carrinho.
+```bash
+node --test testes/carrinho.test.js testes/pedido.test.js
+```
 
 ## Contribuições
 
-Contribuições são bem-vindas! Se você deseja melhorar este projeto, siga os passos abaixo:
-
-1. **Fork o Repositório**: Clique no botão "Fork" no canto superior direito desta página para criar uma cópia do repositório em sua conta.
-2. **Clone o Repositório Forked**:
-
-   ```bash
-   git clone https://github.com/seu-usuario/projeto-loja-de-compras.git
-   ```
-
-3. **Crie uma Nova Branch**:
-
-   ```bash
-   git checkout -b nome-da-sua-branch
-   ```
-
-4. **Faça as Alterações Desejadas**.
-
-5. **Commit e Push**:
-
-   ```bash
-   git add .
-   git commit -m "Descrição das alterações"
-   git push origin nome-da-sua-branch
-   ```
-
-6. **Abra um Pull Request**: Vá até a página do seu repositório forked no GitHub e clique em "Compare & Pull Request" para enviar suas alterações para revisão.
-
-
-## Agradecimentos
-
-Agradeço a todos que contribuíram para este projeto.
+Faça um fork, crie uma branch com a sua alteração e abra um pull request.

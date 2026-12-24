@@ -1,91 +1,208 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Loja Virtual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lojinha da Unidade: escolha os produtos e acompanhe o total do carrinho.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Lojinha da Unidade</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
-          crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <script src="js/funcoes.js" defer></script>
+    <script src="js/produtos.js" defer></script>
+    <script src="js/carrinho.js" defer></script>
+    <script src="js/pedido.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/finalizar.js" defer></script>
 </head>
 <body>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a class="marca" href="#">
+                <img src="img/icone.svg" alt="" width="32" height="32">
+                Lojinha da Unidade
+            </a>
+            <a class="atalho-carrinho" href="#resumo">
+                Carrinho <span class="contador" id="contador">0</span>
+            </a>
+        </div>
+    </header>
 
-    <div class="container">
-        <h1> <i style="color: blueviolet;" class="bi bi-cart-check"></i> Lojinha da Unidade</h1>
+    <main class="container pagina">
+        <section id="etapa-loja" aria-labelledby="titulo-produtos">
+            <h1 id="titulo-produtos" tabindex="-1">Produtos</h1>
+            <ul class="produtos" id="produtos"></ul>
+            <noscript>Ative o JavaScript do navegador para ver os produtos.</noscript>
+        </section>
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>Imagem</th>
-                    <th>Produto</th>
-                    <th>Preço Unitário</th>
-                    <th>Quantidade</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <img src="img/produto_1.jpg" alt="Produto 1" width="200">
-                    </td>
-                    <td>
-                        <div>Apple iPhone 13 256GB</div>
-                        <div><span class="produto-item">Código:</span> 23454356</div>
-                        <div><span class="produto-item">Cor:</span> Meia-Noite</div>
-                    </td>
-                    <td id="valor_1">R$ 4.299</td>
-                    <td>
-                        <span class="badge text-bg-danger" onclick="alterarQtd(1, '-')"><i class="bi bi-dash-square"></i></span>
-                        <span id="qtd_1">0</span>
-                        <span class="badge text-bg-success" onclick="alterarQtd(1, '+')"><i class="bi bi-plus-square"></i></span>
-                    </td>
-                    <td id="total_1">R$ 0,00</td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/produto_2.jpg" alt="Produto 2" width="200">
-                    </td>
-                    <td>
-                        <div>Apple MacBook Pro 16" M1 Pro, 16 GB RAM, 512 GB SSD</div>
-                        <div><span class="produto-item">Código:</span> 23454874</div>
-                        <div><span class="produto-item">Cor:</span> Prateado</div>
-                    </td>
-                    <td id="valor_2">R$ 22.749</td>
-                    <td>
-                        <span class="badge text-bg-danger" onclick="alterarQtd(2, '-')"><i class="bi bi-dash-square"></i></span>
-                        <span id="qtd_2">0</span>
-                        <span class="badge text-bg-success" onclick="alterarQtd(2, '+')"><i class="bi bi-plus-square"></i></span>
-                    </td>
-                    <td id="total_2">R$ 0,00</td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/produto_3.jpg" alt="Produto 3" width="200">
-                    </td>
-                    <td>
-                        <div>Smart TV 50" UHD 4K 50CU7700 2023</div>
-                        <div><span class="produto-item">Código:</span> 23454563</div>
-                        <div><span class="produto-item">Cor:</span> Preto</div>
-                    </td>
-                    <td id="valor_3">R$ 3.599</td>
-                    <td>
-                        <span class="badge text-bg-danger" onclick="alterarQtd(3, '-')"><i class="bi bi-dash-square"></i></span>
-                        <span id="qtd_3">0</span>
-                        <span class="badge text-bg-success" onclick="alterarQtd(3, '+')"><i class="bi bi-plus-square"></i></span>
-                    </td>
-                    <td id="total_3">R$ 0,00</td>
-                </tr>
-            </tbody>
-        </table>
+        <section class="etapa" id="etapa-entrega" aria-labelledby="titulo-entrega" hidden>
+            <p class="passo">Passo 1 de 2</p>
+            <h1 id="titulo-entrega" tabindex="-1">Dados de entrega</h1>
+            <form class="painel" id="form-entrega" novalidate>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="nome">Nome completo</label>
+                        <input class="form-control" id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+                        <p class="invalid-feedback" id="erro-nome"></p>
+                    </div>
+                    <div class="col-sm-7">
+                        <label class="form-label" for="email">E-mail</label>
+                        <input class="form-control" id="email" name="email" type="email" autocomplete="email" required aria-describedby="erro-email">
+                        <p class="invalid-feedback" id="erro-email"></p>
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="form-label" for="telefone">Telefone com DDD</label>
+                        <input class="form-control" id="telefone" name="telefone" type="tel" autocomplete="tel-national" required aria-describedby="erro-telefone">
+                        <p class="invalid-feedback" id="erro-telefone"></p>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="form-label" for="cep">CEP</label>
+                        <input class="form-control" id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required aria-describedby="erro-cep">
+                        <p class="invalid-feedback" id="erro-cep"></p>
+                    </div>
+                    <div class="col-sm-8">
+                        <label class="form-label" for="rua">Rua ou avenida</label>
+                        <input class="form-control" id="rua" name="rua" type="text" autocomplete="address-line1" required aria-describedby="erro-rua">
+                        <p class="invalid-feedback" id="erro-rua"></p>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="form-label" for="numero">Número</label>
+                        <input class="form-control" id="numero" name="numero" type="text" required aria-describedby="erro-numero">
+                        <p class="invalid-feedback" id="erro-numero"></p>
+                    </div>
+                    <div class="col-sm-8">
+                        <label class="form-label" for="complemento">Complemento <span class="opcional">(opcional)</span></label>
+                        <input class="form-control" id="complemento" name="complemento" type="text" autocomplete="address-line2">
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="form-label" for="bairro">Bairro</label>
+                        <input class="form-control" id="bairro" name="bairro" type="text" autocomplete="address-level3" required aria-describedby="erro-bairro">
+                        <p class="invalid-feedback" id="erro-bairro"></p>
+                    </div>
+                    <div class="col-8 col-sm-4">
+                        <label class="form-label" for="cidade">Cidade</label>
+                        <input class="form-control" id="cidade" name="cidade" type="text" autocomplete="address-level2" required aria-describedby="erro-cidade">
+                        <p class="invalid-feedback" id="erro-cidade"></p>
+                    </div>
+                    <div class="col-4 col-sm-3">
+                        <label class="form-label" for="uf">Estado</label>
+                        <select class="form-select" id="uf" name="uf" autocomplete="address-level1" required aria-describedby="erro-uf">
+                            <option value="">UF</option>
+                            <option>AC</option>
+                            <option>AL</option>
+                            <option>AP</option>
+                            <option>AM</option>
+                            <option>BA</option>
+                            <option>CE</option>
+                            <option>DF</option>
+                            <option>ES</option>
+                            <option>GO</option>
+                            <option>MA</option>
+                            <option>MT</option>
+                            <option>MS</option>
+                            <option>MG</option>
+                            <option>PA</option>
+                            <option>PB</option>
+                            <option>PR</option>
+                            <option>PE</option>
+                            <option>PI</option>
+                            <option>RJ</option>
+                            <option>RN</option>
+                            <option>RS</option>
+                            <option>RO</option>
+                            <option>RR</option>
+                            <option>SC</option>
+                            <option>SP</option>
+                            <option>SE</option>
+                            <option>TO</option>
+                        </select>
+                        <p class="invalid-feedback" id="erro-uf"></p>
+                    </div>
+                </div>
+                <div class="etapa-acoes">
+                    <a class="btn btn-outline-secondary" href="#resumo">Voltar ao carrinho</a>
+                    <button type="submit" class="btn btn-primary">Revisar pedido</button>
+                </div>
+            </form>
+        </section>
 
-        <footer class="text-center">
-            <span><i class="bi bi-cart-check"></i> Subtotal: <span id="subtotal">R$ 0,00</span></span>
-        </footer>
-    </div>
+        <section class="etapa" id="etapa-revisao" aria-labelledby="titulo-revisao" hidden>
+            <p class="passo">Passo 2 de 2</p>
+            <h1 id="titulo-revisao" tabindex="-1">Revise o pedido</h1>
+            <div class="painel">
+                <h2>Entrega</h2>
+                <p class="linhas" id="revisao-endereco"></p>
+                <h2>Contato</h2>
+                <p class="linhas" id="revisao-contato"></p>
+                <a class="btn btn-outline-secondary" href="#entrega">Alterar dados</a>
+            </div>
+        </section>
 
+        <section class="etapa" id="etapa-pedido" aria-labelledby="titulo-pedido" hidden>
+            <h1 id="titulo-pedido" tabindex="-1">Pedido confirmado</h1>
+            <div class="painel">
+                <p>Número do pedido: <strong id="pedido-numero"></strong></p>
+                <p class="nota">Esta loja é uma demonstração: nada foi cobrado e o pedido não foi enviado a ninguém.</p>
+                <h2>Itens</h2>
+                <ul class="resumo-itens" id="pedido-itens"></ul>
+                <div class="resumo-subtotal">
+                    <span>Total</span>
+                    <strong id="pedido-total"></strong>
+                </div>
+                <h2>Entrega</h2>
+                <p class="linhas" id="pedido-endereco"></p>
+                <h2>Exemplo de mensagem no WhatsApp</h2>
+                <p class="nota">Em uma loja real, o pedido chegaria assim ao vendedor.</p>
+                <p class="mensagem" id="pedido-mensagem"></p>
+                <a class="btn btn-primary" href="#">Voltar à loja</a>
+            </div>
+        </section>
+
+        <aside class="resumo" id="resumo" aria-labelledby="titulo-resumo" tabindex="-1">
+            <h2 id="titulo-resumo">Seu carrinho</h2>
+            <p class="resumo-vazio" id="resumo-vazio">Nenhum produto ainda. Adicione um item para ver o total aqui.</p>
+            <ul class="resumo-itens" id="resumo-itens"></ul>
+            <div class="resumo-subtotal">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
+            </div>
+            <div class="resumo-acoes" id="acoes-loja">
+                <a class="btn btn-primary" id="finalizar" href="#entrega" hidden>Finalizar compra</a>
+                <button type="button" class="btn btn-outline-secondary" id="esvaziar" hidden>Esvaziar carrinho</button>
+            </div>
+            <div class="resumo-acoes" id="acoes-revisao" hidden>
+                <button type="button" class="btn btn-primary" id="confirmar">Confirmar pedido</button>
+                <p class="nota">Loja de demonstração: nenhum valor será cobrado.</p>
+            </div>
+        </aside>
+    </main>
+
+    <p class="visually-hidden" id="aviso" role="status"></p>
+
+    <!-- Modelo de um produto; js/app.js cria uma cópia para cada item de js/produtos.js -->
+    <template id="modelo-produto">
+        <li class="produto">
+            <div class="produto-foto"><img alt=""></div>
+            <div class="produto-dados">
+                <h2 class="produto-nome"></h2>
+                <dl class="produto-detalhes">
+                    <div><dt>Cor</dt><dd data-campo="cor"></dd></div>
+                    <div><dt>Código</dt><dd data-campo="codigo"></dd></div>
+                </dl>
+                <p class="produto-preco"></p>
+            </div>
+            <div class="produto-acoes">
+                <button type="button" class="btn btn-primary" data-acao="adicionar">Adicionar</button>
+                <div class="quantidade" role="group" hidden>
+                    <button type="button" data-acao="diminuir">&minus;</button>
+                    <span data-campo="quantidade">0</span>
+                    <button type="button" data-acao="aumentar">+</button>
+                </div>
+                <p class="produto-total" hidden>Total <strong data-campo="total"></strong></p>
+            </div>
+        </li>
+    </template>
 </body>
 </html>
