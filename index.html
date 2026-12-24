@@ -179,6 +179,12 @@
         </aside>
     </main>
 
+    <!-- Só em telas menores, enquanto o carrinho está fora da tela -->
+    <div class="barra-total" id="barra-total" hidden>
+        <p>Subtotal <strong id="barra-subtotal"></strong></p>
+        <a class="btn btn-primary" href="#entrega">Finalizar compra</a>
+    </div>
+
     <p class="visually-hidden" id="aviso" role="status"></p>
 
     <!-- Modelo de um produto; js/app.js cria uma cópia para cada item de js/produtos.js -->

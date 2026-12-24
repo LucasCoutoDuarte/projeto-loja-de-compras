@@ -51,6 +51,7 @@ function mostrarEtapa() {
 
     Object.entries(ETAPAS).forEach(([nome, { secao }]) => { elemento(secao).hidden = nome !== etapa; });
     elemento('resumo').hidden = etapa === 'pedido';
+    atualizarBarra();
     elemento('acoes-loja').hidden = etapa !== 'loja';
     elemento('acoes-revisao').hidden = etapa !== 'revisao';
     elemento('titulo-resumo').textContent = etapa === 'loja' ? 'Seu carrinho' : 'Resumo do pedido';

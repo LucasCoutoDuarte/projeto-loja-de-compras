@@ -20,7 +20,7 @@ const PRODUTOS = [
         nome: 'Smart TV 50" UHD 4K 50CU7700 2023',
         cor: 'Preto',
         precoCentavos: 359900,
-        imagem: 'img/produto_3.jpg'
+        imagem: 'img/produto_3.svg'
     }
 ];
 

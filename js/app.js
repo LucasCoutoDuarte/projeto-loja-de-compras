@@ -95,10 +95,25 @@ function atualizar(aviso = '') {
     elemento('finalizar').hidden = noCarrinho.length === 0;
     elemento('esvaziar').hidden = noCarrinho.length === 0;
     elemento('subtotal').textContent = formatarPreco(carrinho.subtotal());
+    elemento('barra-subtotal').textContent = formatarPreco(carrinho.subtotal());
     elemento('contador').textContent = carrinho.totalDeItens();
     elemento('aviso').textContent = aviso;
+    atualizarBarra();
     salvar();
 }
+
+// No celular o carrinho fica depois dos produtos: a barra mostra o total até ele aparecer.
+let carrinhoVisivel = false;
+
+function atualizarBarra() {
+    elemento('barra-total').hidden =
+        carrinhoVisivel || carrinho.totalDeItens() === 0 || elemento('etapa-loja').hidden;
+}
+
+new IntersectionObserver(([entrada]) => {
+    carrinhoVisivel = entrada.isIntersecting;
+    atualizarBarra();
+}).observe(elemento('acoes-loja'));
 
 elemento('produtos').append(...PRODUTOS.map(criarCartao));
 elemento('esvaziar').addEventListener('click', () => {
