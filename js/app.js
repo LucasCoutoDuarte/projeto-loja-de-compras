@@ -1,6 +1,8 @@
 // Liga o carrinho à página: desenha os produtos, trata os cliques e salva as quantidades.
 const CHAVE = 'lojinha-carrinho';
-const carrinho = new Carrinho(PRODUTOS, lerSalvo());
+// Preenchidos por iniciar(), quando se sabe se há servidor.
+let carrinho;
+let comServidor = false;
 const cartoes = new Map();
 
 const elemento = id => document.getElementById(id);
@@ -78,7 +80,7 @@ function criarLinha(texto, centavos) {
 }
 
 function atualizar(aviso = '') {
-    PRODUTOS.forEach(produto => {
+    carrinho.produtos.forEach(produto => {
         const cartao = cartoes.get(produto.codigo);
         const qtd = carrinho.quantidade(produto.codigo);
         cartao.adicionar.hidden = qtd > 0;
@@ -88,7 +90,7 @@ function atualizar(aviso = '') {
         cartao.total.textContent = formatarPreco(carrinho.total(produto));
     });
 
-    const noCarrinho = PRODUTOS.filter(({ codigo }) => carrinho.quantidade(codigo) > 0);
+    const noCarrinho = carrinho.produtos.filter(({ codigo }) => carrinho.quantidade(codigo) > 0);
     elemento('resumo-itens').replaceChildren(...noCarrinho.map(produto =>
         criarLinha(`${carrinho.quantidade(produto.codigo)} × ${produto.nome}`, carrinho.total(produto))));
     elemento('resumo-vazio').hidden = noCarrinho.length > 0;
@@ -110,15 +112,23 @@ function atualizarBarra() {
         carrinhoVisivel || carrinho.totalDeItens() === 0 || elemento('etapa-loja').hidden;
 }
 
-new IntersectionObserver(([entrada]) => {
-    carrinhoVisivel = entrada.isIntersecting;
-    atualizarBarra();
-}).observe(elemento('acoes-loja'));
+async function iniciar() {
+    const catalogo = await carregarCatalogo(location, PRODUTOS);
+    comServidor = catalogo.comServidor;
+    carrinho = new Carrinho(catalogo.produtos, lerSalvo());
 
-elemento('produtos').append(...PRODUTOS.map(criarCartao));
-elemento('esvaziar').addEventListener('click', () => {
-    carrinho.esvaziar();
-    atualizar('Carrinho vazio.');
-    elemento('resumo').focus();
-});
-atualizar();
+    elemento('produtos').append(...carrinho.produtos.map(criarCartao));
+    elemento('esvaziar').addEventListener('click', () => {
+        carrinho.esvaziar();
+        atualizar('Carrinho vazio.');
+        elemento('resumo').focus();
+    });
+    new IntersectionObserver(([entrada]) => {
+        carrinhoVisivel = entrada.isIntersecting;
+        atualizarBarra();
+    }).observe(elemento('acoes-loja'));
+    atualizar();
+}
+
+// js/finalizar.js espera a loja ficar pronta para mostrar a etapa certa.
+const lojaPronta = iniciar();

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos | Lojinha da Unidade</title>
+
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/carrinho.js" defer></script>
+    <script src="js/pedido.js" defer></script>
+    <script src="vendedor.js" defer></script>
+</head>
+<body>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a class="marca" href="/">
+                <img src="img/icone.svg" alt="" width="32" height="32">
+                Lojinha da Unidade
+            </a>
+            <a class="atalho-carrinho" href="/">Ver a loja</a>
+        </div>
+    </header>
+
+    <main class="container pagina pagina-unica">
+        <section class="etapa" aria-labelledby="titulo-pedidos">
+            <h1 id="titulo-pedidos">Pedidos</h1>
+            <div class="pedidos-topo">
+                <p class="nota" id="situacao" role="status">Carregando os pedidos…</p>
+                <button type="button" class="btn btn-outline-secondary" id="recarregar">Atualizar</button>
+            </div>
+            <ul class="pedidos" id="pedidos"></ul>
+        </section>
+    </main>
+
+    <template id="modelo-pedido">
+        <li class="painel">
+            <h2>Pedido <span data-campo="numero"></span></h2>
+            <p class="nota"><time data-campo="data"></time></p>
+            <h3>Itens</h3>
+            <ul class="resumo-itens" data-campo="itens"></ul>
+            <div class="resumo-subtotal">
+                <span>Total</span>
+                <strong data-campo="total"></strong>
+            </div>
+            <h3>Entrega e contato</h3>
+            <p class="linhas" data-campo="entrega"></p>
+        </li>
+    </template>
+</body>
+</html>

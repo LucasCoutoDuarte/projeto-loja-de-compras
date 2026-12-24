@@ -14,6 +14,7 @@
     <script src="js/produtos.js" defer></script>
     <script src="js/carrinho.js" defer></script>
     <script src="js/pedido.js" defer></script>
+    <script src="js/api.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/finalizar.js" defer></script>
 </head>
@@ -144,7 +145,7 @@
             <h1 id="titulo-pedido" tabindex="-1">Pedido confirmado</h1>
             <div class="painel">
                 <p>Número do pedido: <strong id="pedido-numero"></strong></p>
-                <p class="nota">Esta loja é uma demonstração: nada foi cobrado e o pedido não foi enviado a ninguém.</p>
+                <p class="nota" id="nota-pedido">Esta loja é uma demonstração: nada foi cobrado e o pedido não foi enviado a ninguém.</p>
                 <h2>Itens</h2>
                 <ul class="resumo-itens" id="pedido-itens"></ul>
                 <div class="resumo-subtotal">
@@ -174,7 +175,8 @@
             </div>
             <div class="resumo-acoes" id="acoes-revisao" hidden>
                 <button type="button" class="btn btn-primary" id="confirmar">Confirmar pedido</button>
-                <p class="nota">Loja de demonstração: nenhum valor será cobrado.</p>
+                <p class="erro-envio" id="erro-envio" role="alert" hidden></p>
+                <p class="nota" id="nota-revisao">Loja de demonstração: nenhum valor será cobrado.</p>
             </div>
         </aside>
     </main>
